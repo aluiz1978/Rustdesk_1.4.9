@@ -28,7 +28,7 @@ jobs:
   build-for-macos:
     name: Compilar macOS
     needs: [generate-bridge]
-    runs-on: macos-lastest
+    runs-on: macos-latest
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
