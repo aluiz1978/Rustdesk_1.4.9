@@ -232,8 +232,14 @@ jobs:
         run: |
           python3 ./build.py --flutter --hwcodec
 
-      - name: Criar DMG e Disponibilizar Aplicativo Mac
+      - name: Empacotar em DMG
+        run: |
+          mkdir -p ./SignOutput
+          hdiutil create -volname "RustDesk TCE-PE" -srcfolder ./flutter/build/macos/Build/Products/Release/RustDesk.app -ov -format UDZO ./SignOutput/rustdesk-${{ env.VERSION }}-macos.dmg
+
+      - name: Disponibilizar Instalador Mac (.dmg)
         uses: actions/upload-artifact@v4
         with:
           name: rustdesk-macos-tcepe
-          path: ./flutter/build/macos/Build/Products/Release/RustDesk.app
+          path: ./SignOutput/
+          retention-days: 1
