@@ -242,4 +242,4 @@ jobs:
         with:
           name: rustdesk-macos-tcepe
           path: ./SignOutput/
-          retention-days: 1
+          retention-days: 60
