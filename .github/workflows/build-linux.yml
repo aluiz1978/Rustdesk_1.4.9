@@ -207,13 +207,15 @@ jobs:
 
           print("--- INJEÇÃO CONCLUÍDA ---")
 
-      - name: Build rustdesk
+      - name: Build rustdesk (.deb)
         run: |
-          python3 ./build.py --flutter --hwcodec
+          python3 ./build.py --flutter --hwcodec --deb
+          mkdir -p ./SignOutput
+          mv *.deb ./SignOutput/
 
-      - name: Disponibilizar Aplicativo Linux
+      - name: Disponibilizar Instalador Linux (.deb)
         uses: actions/upload-artifact@v4
         with:
           name: rustdesk-linux-tcepe
-          path: ./flutter/build/linux/x64/release/bundle/
-          retention-days: 1
+          path: ./SignOutput/
+          retention-days: 60
